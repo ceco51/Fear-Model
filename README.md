@@ -84,13 +84,6 @@ signal = beta * tanh(trend)
 - Buys if `trend > 0`, sells otherwise.
 - `gamma` is the smoothing weight (higher means shorter memory); `beta` is the trading intensity.
 
-The same class is used for two groups with different memory:
-
-| Group | `gamma` | `beta` parameter |
-|---|---|---|---|
-| Long-term momentum (`momentum`) | 0.10 | `beta_lt` |
-| Algorithmic traders (`algo`) | 0.99 | `beta_at` |
-
 `gamma` values are hardcoded in `Market.__init__`, not estimated.
 
 ## Market Mechanism
