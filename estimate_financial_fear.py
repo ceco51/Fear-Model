@@ -6,7 +6,6 @@ from dataclasses import dataclass
 import pandas as pd
 import pyabc
 from scipy.stats import kurtosis
-import matplotlib.pyplot as plt
 from typing import List, Tuple, Optional, Dict
 
 @dataclass
@@ -79,8 +78,6 @@ class MomentumTrader(Trader):
         super().__init__(num_traders=num_traders)
         self.gamma = gamma
         self.beta = beta
-        #self.trend_signal = 0.0 # This might have to be adjusted
-        #self.trend_signal = 144.64929199
         self.trend_signal = 130
 
     def make_order(self, previous_price: float, current_price: float) -> Optional[str]:
@@ -109,7 +106,6 @@ class Market:
                 for _ in range(num_fundamental)
             ],
             'momentum': [
-                #gamma = 0.01 (previously)
                 MomentumTrader(gamma=0.20, beta=params.beta_lt, num_traders=num_momentum)
                 for _ in range(num_momentum)
             ],
@@ -282,23 +278,6 @@ def setup_abc_pipeline(observed_summary_stats: Dict, intrinsic_values: List[floa
 
 def run_parameter_estimation(intrinsic_values: List[float], 
                            initial_price: float, max_populations: int = 35):
-    #observed_stats = {
-        #"volatility": 0.5867968039598377,
-        #"min_returns": -0.14739037026916466,
-        #"hill": 2.9721723501424475,
-        #"autocorr_5": 0.10509021041692397,
-        #"autocorr_10": -0.16201100659881748
-    #} 90 days
-    
-    #observed_stats = {
-        #"volatility": 0.5663180653859012,
-        #"min_returns": -0.14739037026916466,
-        #"hill": 2.862158999374645,
-        #"kurtosis": 6.446216766846842,
-        #"autocorr_3": 0.07798247220036139,
-        #"autocorr_10": -0.07275290130749817,
-        #"min_price": 129.62115478515625
-    #} #80 days
 
     observed_stats = {
         "volatility": 0.5625307896110896,
