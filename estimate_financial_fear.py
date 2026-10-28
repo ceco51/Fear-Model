@@ -23,7 +23,7 @@ class Exchange:
         self.price = initial_price
         self.alpha = alpha
         self.previous_price = initial_price
-        self.price_history: List[float] = [] # An empty list at initialization 
+        self.price_history: List[float] = []
     
     def record_price(self) -> None:
         """Record current price in history and update previous price."""
@@ -56,7 +56,7 @@ class FundamentalTrader(Trader):
 
     def calculate_fear(self, day: int) -> float:
         """Calculate fear value based on days since Covid shock (day 58)"""
-        if day < 58: #58 is covid shock (20 Feb 2020) --> Fear acquisition phase
+        if day < 58: #58 is covid shock (20 Feb 2020)
             return 0
        
         # Start decaying immediately from day 58
@@ -83,7 +83,7 @@ class MomentumTrader(Trader):
     def make_order(self, previous_price: float, current_price: float) -> Optional[str]:
         price_change = current_price - previous_price
         self.trend_signal = (1 - self.gamma) * self.trend_signal + self.gamma * price_change
-        trading_signal = self.beta * np.tanh(self.trend_signal)#np.tanh(abs(self.trend_signal))
+        trading_signal = self.beta * np.tanh(self.trend_signal)
 
         if self.should_trade(trading_signal):
             return "buy" if self.trend_signal > 0 else "sell"
@@ -168,7 +168,7 @@ def simulate_market(parameter: Dict, intrinsic_values: List[float], initial_pric
     )
     
     # Run simulation
-    for day in range(111): #90 (i.e., untill the Covid bottom) #110 is full period (up to may 6) 
+    for day in range(111): 
         current_value = intrinsic_values[day]
         current_price = exchange.price
         previous_price = exchange.previous_price
@@ -229,11 +229,11 @@ def distance_min_prices(x, y):
 prior = pyabc.Distribution(
     kappa1=pyabc.RV('uniform', 0.00001, 2),
     kappa2=pyabc.RV('uniform', 0.00001, 1),
-    beta_lt=pyabc.RV('uniform', 0.00001, 5), #was (0.00001, 2)
+    beta_lt=pyabc.RV('uniform', 0.00001, 5),
     beta_at=pyabc.RV('uniform', 0.00001, 5),
-    f_max = pyabc.RV('uniform', 5, 23), # previously it was (5, 35), and (5, 25); (5, 21) was good
-    theta = pyabc.RV('uniform', 0.025, 0.2),#theta = pyabc.RV('uniform', 0.0001, 1), ... this WORKED
-    alpha=pyabc.RV('uniform', 0.1, 4) #was (0.1, 4)
+    f_max = pyabc.RV('uniform', 5, 23),
+    theta = pyabc.RV('uniform', 0.025, 0.2),
+    alpha=pyabc.RV('uniform', 0.1, 4)
 )
 
 def setup_abc_pipeline(observed_summary_stats: Dict, intrinsic_values: List[float], 
@@ -259,16 +259,15 @@ def setup_abc_pipeline(observed_summary_stats: Dict, intrinsic_values: List[floa
         distance_min_prices
     ])
     
-    #db_path = "/mnt/c/Users/Francesco/Desktop/FearModel/market_model_fear_march20.db" #Estimate shown to Josh
-    db_path = "/mnt/c/Users/Francesco/Desktop/FearModel/ltmt_test_NEW.db"
-
+    db_path = "/mnt/c/Users/test.db"
+    n_cores = 12 # adjust it
     # Initialize ABCSMC
     abc = pyabc.ABCSMC(
         models=simulation_wrapper,
         parameter_priors=prior,
         distance_function=distance,
-        population_size=50, #was 100
-        sampler=pyabc.sampler.MulticoreEvalParallelSampler(n_procs=12)
+        population_size=100,
+        sampler=pyabc.sampler.MulticoreEvalParallelSampler(n_procs=n_cores)
     )
     
     # Initialize the ABC run with observed data
@@ -287,9 +286,8 @@ def run_parameter_estimation(intrinsic_values: List[float],
         "autocorr_5": 0.14789286268049906,
         "autocorr_10": -0.1733290726327734,
         "min_price": 129.62115478515625
-    } #111 days
+    }
     
-    # Setup and run ABC
     abc = setup_abc_pipeline(observed_stats, intrinsic_values, initial_price)
     history = abc.run(max_nr_populations=max_populations, minimum_epsilon=0.02)
     
@@ -297,7 +295,7 @@ def run_parameter_estimation(intrinsic_values: List[float],
 
 if __name__ == "__main__":
 
-    file_path = "/mnt/c/Users/Francesco/Desktop/FearModel/fundamental_bias.csv"
+    file_path = "/mnt/c/Users/fundamental_bias.csv"
    
     intrinsic_values = []
 
