@@ -1,6 +1,6 @@
 # Agent-Based Market Model with Fear: ABC-SMC Parameter Estimation
 
-This repository contains a script (`estimate_financial_fear_1.py`) that calibrates an agent-based financial market model to observed market data using **Approximate Bayesian Computation with Sequential Monte Carlo (ABC-SMC)** via [`pyABC`](https://pyabc.readthedocs.io/).
+This repository contains a script (`estimate_financial_fear.py`) that calibrates an agent-based financial market model to observed market data using **Approximate Bayesian Computation with Sequential Monte Carlo (ABC-SMC)** via [`pyABC`](https://pyabc.readthedocs.io/).
 
 The calibration target is the asset price path around the **COVID-19 crash (Feb-May 2020)** for Microsoft. The model includes a **fear** component that influences fundamental traders after the COVID shock and decays over time.
 
@@ -153,7 +153,6 @@ Priors are uniform. `pyabc.RV('uniform', loc, scale)` has support `[loc, loc + s
 |---|---|
 | Algorithm | `pyabc.ABCSMC` |
 | Distance | `pyabc.AdaptiveAggregatedDistance` over one absolute-difference function per statistic (weights adapt across generations) |
-| Population size | 50 |
 | Max generations | 35 (`max_populations`) |
 | Minimum epsilon | 0.02 |
 | Sampler | `MulticoreEvalParallelSampler(n_procs=12)` |
