@@ -1,0 +1,34 @@
+# Original financial market settings.
+market:
+  initial_price: 144.64929199
+  days: 111
+  num_fundamental: 20
+  num_momentum: 20
+  num_algo: 60
+  shock_day: 58
+  gamma_lt: 0.20
+  gamma_at: 0.99
+  initial_trend: 130
+# Illustrative parameters for a smoke simulation, NOT fitted estimates.
+parameters:
+  kappa1: 0.25
+  kappa2: 0.002
+  beta_lt: 1.0
+  beta_at: 1.0
+  theta: 0.08
+  f_max: 14.0
+  alpha: 0.5
+# Original target statistics from the public replication script.
+observed:
+  volatility: 0.5625307896110896
+  min_returns: -0.14739037026916466
+  hill: 2.725239195945611
+  kurtosis: 4.768185731800081
+  autocorr_5: 0.14789286268049906
+  autocorr_10: -0.1733290726327734
+  min_price: 129.62115478515625
+abc:
+  workers: 12
+  population_size: 100
+  max_populations: 35
+  minimum_epsilon: 0.02

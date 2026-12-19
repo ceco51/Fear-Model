@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fear-market-model"
+version = "0.1.0"
+description = "Mechanistic financial market simulation and ABC-SMC calibration"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "pandas>=1.5,<3", "scipy>=1.10,<2", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+inference = ["pyabc>=0.12,<0.13"]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+fear-model = "fear_model.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
