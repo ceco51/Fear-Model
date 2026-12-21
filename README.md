@@ -35,7 +35,7 @@ The example writes prices to `outputs/simulated_prices.csv`. The inputs and para
 python run_experiment.py --intrinsic data/fundamental_bias.csv --calibrate --workers 12 --database outputs/msft.db
 ```
 
-The original intrinsic-value data are not included. Supply a CSV with a header and at least 111 numeric values in its first column. Default targets, priors, and ABC settings are in `inference.py`; experiment settings can be adjusted in the code. To calculate targets from your own observed-price CSV, add `--observed path/to/prices.csv`. Match the observation window and price convention.
+The original intrinsic-value data are included. Supply a CSV with a header and at least 111 numeric values in its first column. Default targets, priors, and ABC settings are in `inference.py`; experiment settings can be adjusted in the code. To calculate targets from your own observed-price CSV, add `--observed path/to/prices.csv`. Match the observation window and price convention.
 
 The default calibration uses 100 particles, up to 35 populations, adaptive aggregation of absolute differences, and 12 local workers. Exact replay of parallel ABC runs is not guaranteed. Invalid paths receive a large finite penalty as in the previous refactored version; inspect the sensitivity of adaptive distance weighting to this choice before using it for new empirical conclusions.
 
