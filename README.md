@@ -57,7 +57,7 @@ Run the tests from the repository root:
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions runs both tests on Python 3.10 and 3.12. The original replication script, [estimate_financial_fear.py](estimate_financial_fear.py), is preserved unchanged for historical reference; use the modular implementation for new experiments. The original script performs single-model calibration, not the full model comparison from the broader project.
+GitHub Actions runs both tests on Python 3.10 and 3.12. A first version of the replication script (in 'old'), is preserved unchanged for historical reference; use the modular implementation for new experiments.
 
 ## License
 
